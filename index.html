@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LumoLend — Mortgage Pricing in Minutes | Purchase · Refi · DSCR · HELOC</title>
-<meta name="description" content="Price your mortgage in minutes — home purchase, refinance, DSCR rental, Airbnb, fix &amp; flip, and HELOC. Live indicative rates as you answer, then a licensed loan officer reviews your exact scenario. No documents to start.">
+<title>LumoLend — Instant Mortgage Pricing: Purchase, Refi, DSCR &amp; HELOC</title>
+<meta name="description" content="Price your mortgage in minutes — purchase, refi, DSCR rental, Airbnb, bridge, or HELOC. Live indicative rates, then a licensed loan officer reviews your file." />
 <link rel="canonical" href="https://lumolend.com/">
 <meta name="theme-color" content="#05080C">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -90,6 +90,7 @@
       "@id": "https://lumolend.com/#website",
       "url": "https://lumolend.com/",
       "name": "LumoLend",
+      "dateModified": "2026-12-28",
       "publisher": {
         "@id": "https://lumolend.com/#org"
       }
@@ -734,7 +735,7 @@ function render(){
  const meta=state.flowKey?`<div class="pmeta">STEP ${pos} OF ${total}${pos/total>=0.68?' \u00b7 <b>ALMOST THERE</b>':''}</div>`:'';
  const nm=state.answers.name;
  const qText=(step.hail&&nm)?step.q.replace('{name}',nm):step.q;
- el.innerHTML=`<div class="eyebrow">${step.eyebrow}</div>${meta}<h1 class="q">${qText}</h1>${step.sub?`<p class="sub">${step.sub}</p>`:''}`;
+ el.innerHTML=`<div class="eyebrow">${step.eyebrow}</div>${meta}<h2 class="q">${qText}</h2>${step.sub?`<p class="sub">${step.sub}</p>`:''}`;
  if(step.why){
   const wb=document.createElement('button');wb.className='why-btn';wb.innerHTML='\u24D8&nbsp; WHY WE ASK';
   const box=document.createElement('div');box.className='why-box';box.textContent=step.why;
@@ -812,7 +813,7 @@ function renderResults(){
  const nm=state.answers.name;
  const el=document.createElement('div');el.className='step';
  el.innerHTML=`<div class="eyebrow">YOUR TERMS</div>
-  <h1 class="q">${nm?nm+', here\u2019s where your deal prices.':'Here\u2019s where your deal prices.'}</h1>
+  <h2 class="q">${nm?nm+', here\u2019s where your deal prices.':'Here\u2019s where your deal prices.'}</h2>
   <p class="sub">Three structures, computed from your run. Ranges are indicative — locking your scenario firms them against the live lender panel.</p>`;
  const cards=document.createElement('div');cards.className='cards';
  r.cards.forEach(cd=>{
